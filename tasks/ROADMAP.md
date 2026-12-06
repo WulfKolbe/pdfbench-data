@@ -8,6 +8,14 @@ Verify the published JSON Schema and semantic validator against the existing exa
 
 End test: one documented command runs all positive and negative contract tests; each intended mutant is rejected for the correct reason. Freeze the schema version for B0.
 
+**Status 2026-12-06: done.**
+- Command: `python3 -m unittest discover -s tests` (CI: `.github/workflows/ci.yml`, pins in `requirements.txt`).
+- Result: 11 tests OK; 37 mutants, each rejected as `invalid` with its own error code (`tests/test_contract.py`, codes in `tools/README.md`); positives: the example is `valid-partial`, glyphs may be absent, null geometry is valid when declared `unavailable`, a blank page is valid.
+- A schema-valid but wrong formula is accepted by the validator on purpose (test `test_schema_valid_but_wrong_reading_is_not_rejected`); catching it is PB-003's job.
+- Spec change before freezing: inline math in host text is `\(...\)` (the drill reading contract), `$...$` gives warning `W_DOLLAR_DELIMITER` and is converted by the evaluator.
+- Schema frozen for B0; its sha256 is recorded in the B0 manifest (PB-002).
+- Limits: "invented geometry" is caught only as out-of-page, duplicated default rectangles, contour/region mismatch and status mismatch; evenly spaced fake glyph boxes are not detected. A constant confidence is caught only when 10 or more confidences are all equal.
+
 ## PB-002 — Synthetic B0 corpus with independent truth (P0)
 
 Generate about 10 small, original pages with known text, formulas, tables and geometry. Start with simple LaTeX or programmatic PDF generation, with instrumented typesetting or explicitly placed primitives to independently capture locations. Do not generate reference rectangles by using the contestant's recognition output. Record actual crop/rotation transformations, font information, source, compile flags and hashes. Use 250-DPI upright crop-box coordinates per DRILL-LINES. Preserve full source and reference JSON. Include:

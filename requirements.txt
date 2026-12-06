@@ -1,0 +1,2 @@
+# Benchmark harness: validator and evaluator (PB-001, PB-003).
+jsonschema==4.26.0

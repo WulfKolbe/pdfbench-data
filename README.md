@@ -20,10 +20,12 @@ This repository is intended to hold the common specification, prompts, permitted
 ## Validate
 
 ```sh
-python3 -m pip install jsonschema
+python3 -m pip install -r requirements.txt
 python3 tools/validate.py examples/contract.lines.json
-python3 tools/validate.py examples/contract.lines.json --self-test
+python3 -m unittest discover -s tests        # all contract tests (PB-001)
 ```
+
+Error codes and result classes: `tools/README.md`.
 
 A valid file is not necessarily a correct reading. Accuracy must be measured independently against reference objects. The example is illustrative, not a held-out test.
 

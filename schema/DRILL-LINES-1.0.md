@@ -1,4 +1,6 @@
-# DRILL-LINES 1.0 — proposed normative contract
+# DRILL-LINES 1.0 — normative contract
+
+Status: frozen for benchmark stage B0 on 2026-12-06 (PB-001). The sha256 of this file and of `lines.schema.json` is recorded in `corpus/b0/manifest.json`; any change after that is a new schema version and requires rerunning all affected submissions. The checks beyond JSON Schema and their error codes are listed in `tools/README.md`.
 
 ## Scope
 
@@ -38,7 +40,7 @@ A primary object participates in `reading_order`. Auxiliary observations and chi
 
 ## Math (mandatory for math objects)
 
-`math`: `{ "mode": "inline"|"display", "latex": "..."|null }`. LaTeX is the formula body without surrounding `$`, `$$`, `\\(`, `\\[`, `equation` environment or equation-number decoration; internal `aligned`, `matrix`, `cases` etc. are permitted. JSON escapes backslashes. Do not solve, simplify, expand or reinterpret the expression. Preserve typography that carries semantic distinctions. `text` SHOULD be the same LaTeX body (or null); `text_display` MAY wrap it for rendering. `math.ast` optional, implementation-specific structured expression tree (no evaluation credit until an AST interchange is standardized). For inline math, create an independent `math` child of the host line if known. The host line's text includes `$...$` in-place; the child is not a separate primary reading-order entry. Multiple inline expressions each have their own object. Display math is a primary object or the child of a larger math group; preserve line structure and labels via related `equation_number` objects. Unknown latex remains null; partial latex is permitted only with partial status. Delimiters in source can differ; canonicalization is performed by evaluator, not by guessing.
+`math`: `{ "mode": "inline"|"display", "latex": "..."|null }`. LaTeX is the formula body without surrounding `$`, `$$`, `\\(`, `\\[`, `equation` environment or equation-number decoration; internal `aligned`, `matrix`, `cases` etc. are permitted. JSON escapes backslashes. Do not solve, simplify, expand or reinterpret the expression. Preserve typography that carries semantic distinctions. `text` SHOULD be the same LaTeX body (or null); `text_display` MAY wrap it for rendering. `math.ast` optional, implementation-specific structured expression tree (no evaluation credit until an AST interchange is standardized). For inline math, create an independent `math` child of the host line if known. The host line's text includes the formula in place as `\(...\)` (the drill reading contract's dialect, owner rule 2026-11-25; `\[...\]` for display math inside a text object); the child is not a separate primary reading-order entry. `$...$` in host text is accepted with a validator warning (W_DOLLAR_DELIMITER) and canonicalized to `\(...\)` by the evaluator; a literal dollar sign in prose is written `\$`. Multiple inline expressions each have their own object. Display math is a primary object or the child of a larger math group; preserve line structure and labels via related `equation_number` objects. Unknown latex remains null; partial latex is permitted only with partial status. Delimiters in source can differ; canonicalization is performed by evaluator, not by guessing.
 
 ## Tables (mandatory for table objects)
 

@@ -1,0 +1,6 @@
+# Corpus generator (PB-002) on top of requirements.txt.
+# Also needs TeX Live (pdflatex with amsmath, tikz, multirow) and poppler-utils (pdftoppm, pdftotext, pdfinfo).
+-r requirements.txt
+Pillow==13.0.0
+numpy==2.3.5
+img2pdf==0.6.3

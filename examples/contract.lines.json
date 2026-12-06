@@ -13,7 +13,7 @@
         {
           "id": "p1.o1",
           "type": "text",
-          "text": "Let $x_i$ be a variable.",
+          "text": "Let \\(x_i\\) be a variable.",
           "region": {
             "top_left_x": 40,
             "top_left_y": 40,
