@@ -1,0 +1,64 @@
+# PDFBENCH task board — first executable benchmark
+
+Status: proposed work orders, not completed tasks. The coordinator should update each task with a commit, test command, measurements and limitations.
+
+## PB-001 — Contract and negative tests (P0)
+
+Verify the published JSON Schema and semantic validator against the existing example. Add mutation tests for missing pages, invented/out-of-page geometry, invalid parent/child links, duplicated IDs, bad reading order, impossible table spans, dangling math references, missing status and uncalibrated confidence. A schema-valid but wrong result must not be accepted as an accurate reading. Distinguish invalid output, valid partial output and valid complete output. Test that optional glyphs can be absent, especially for direct readers. Add CI and a pinned requirements file.
+
+End test: one documented command runs all positive and negative contract tests; each intended mutant is rejected for the correct reason. Freeze the schema version for B0.
+
+## PB-002 — Synthetic B0 corpus with independent truth (P0)
+
+Generate about 10 small, original pages with known text, formulas, tables and geometry. Start with simple LaTeX or programmatic PDF generation, with instrumented typesetting or explicitly placed primitives to independently capture locations. Do not generate reference rectangles by using the contestant's recognition output. Record actual crop/rotation transformations, font information, source, compile flags and hashes. Use 250-DPI upright crop-box coordinates per DRILL-LINES. Preserve full source and reference JSON. Include:
+- plain text, multicolumn reading order, section headings and footnotes;
+- inline math, display math, subscripts, superscripts, nested fractions, roots, limits, matrices, equation numbers;
+- ruled and unruled tables, merged cells, empty cells, multiline cells and formulas in cells;
+- figure/caption, plot/axes versus table, non-text objects and a blank page.
+
+Create paired native and image-only PDFs at 250/300 and 150 DPI, with matching semantics. Ensure rasterized variants contain no hidden text layer. Add at least one rotation/deskew fixture. Verify independently with a visual overlay and exact page dimensions. Do not expose hidden variants or seeds to contestants; public B0 is a development smoke test. Use freely redistributable fonts and original/generated content.
+
+End test: one reproducible generator command builds the corpus and references; validator passes every reference, visual checks confirm positions, and input manifests include hashes, licenses and page counts. Publish a development manifest, not hidden truth.
+
+## PB-003 — Independent accuracy evaluator (P0)
+
+Implement an evaluator that reads reference and candidate DRILL-LINES JSON, matches objects one-to-one on the same page and compatible type, and accounts for split/merged text through a documented reading-order policy. Start with maximum-weight bipartite IoU matching (initial threshold 0.5); never match the same object twice. Keep per-class TP/FP/FN and localization errors. Missing pages or timeouts count as missing content, not excluded cases. Check schema first.
+
+Report text CER/WER with missed text included; math detection F1 and end-to-end canonical exact/reference count (inline and display separately); table detection F1, span/grid structure, cell text and embedded math; other object types and parent/caption associations; reading order; unresolved/abstention and confidence coverage. Distinguish candidate with missing geometry from one with incorrect geometry; neither gets localization credit. Limit initial TeX normalization to documented semantics-preserving rules; do not make mathematically distinct expressions equal. Render/compare is later supporting evidence, not truth. Output machine-readable JSON and object-level error JSONL. Explicitly mark unsupported metrics, do not report zeros for not measured.
+
+End test: perfect reference-as-candidate scores correctly; empty candidate fails recall; duplicate predictions lower precision; substituted formula, missing superscript, swapped table cells, lost row span, shuffled reading order, bogus bounding box and omitted page are all detected. Include tests with no math or no tables and document the zero-denominator convention. No model-specific scoring rules.
+
+## PB-004 — Common runner and direct recognition (P1)
+
+Build a provider-neutral harness supporting:
+- Track A: external executable takes only input PDF, writes lines.json.
+- Track B1: model receives original PDF attachment plus dimensions and schema.
+- Track B2: model receives complete page images, same content and coordinates.
+- Track B3: cropped formula images (diagnostic only).
+- Track C: hybrid later; log every fallback.
+
+Use prompts/03-direct-reader.md for B1/B2, supplying the exact contract. No model tools, internet lookup, code execution or access to truth. Host-side PDF rendering and dimensions are allowed in B2; measure their time. Run one page per request and optionally multi-page requests as distinct modes. Do not assume any provider implements raw PDF input; record internal OCR/rendering as known or unknown. Preserve raw responses, parsing/validation errors and retry history. Never silently repair mathematical content; any mechanical JSON repair must be reported and scored as a separately configured mode.
+
+End test: a local fake provider and a dummy executable demonstrate the entire runner-to-evaluator pipeline, including malformed JSON, partial output, timeout and missing page. Run an actual model only where credentials and explicit cost budgets are available; never commit secrets. Report total wall time, input/output tokens, pages/s, p50/p95 latency, concurrency, retries and cost; cold/warm runs separately.
+
+## PB-005 — Real-world development corpus (P1)
+
+Choose a small diverse set of arXiv papers, pinned to exact versions, with independently verified redistribution rights for PDFs, LaTeX sources and included assets. Favor mathematics-heavy, table-heavy and multi-column documents. For uncertain rights, publish links/hashes and locally fetch only where permitted. Do not treat raw author TeX as perfect page-level truth: resolve macro expansion, layout, generated figures and version mismatches. Construct references with independently aligned source and manual checks; record uncertain labels rather than claiming accuracy. Rasterize paired inputs and isolate document families.
+
+End test: per-document manifests contain source/PDF hashes, license evidence, provenance, splits, object counts and reference review status. At least one paper passes full evaluation end to end.
+
+## PB-006 — Competitive measurement (P1)
+
+Freeze schema, evaluator, benchmark manifest and hidden split. Compare original long prompt, short prompt, and direct-reader prompt with matched resources. Keep Track A implementation time and inference time separate; report human interventions, total token/tool budgets and hardware. Report recognition quality, coverage and Pareto curves for latency/cost. Include Mathpix/Makora only if permitted and obtainable, with matched-quality comparisons and actual timings. Previous residual-crop data is a separate baseline, not a full-document result. Use paired results and uncertainty intervals for small samples. No composite ranking until metric weights and normalization are frozen.
+
+End test: a single command reproduces a scoreboard from frozen prediction artifacts, and the evaluator can be run without access to contestant source or provider credentials. Identify the largest error categories for next-round engineering prompts.
+
+## PB-007 — Optional error localization and render verification (P2)
+
+Only after the evaluator works, add visual side-by-side region overlays, table-grid differences and math token/structure error reports. Investigate reuse of INKDRILL-like blob matching and LaTeX render comparison, but do not require them in the first baseline. Compare structural correctness separately from visual similarity. Keep evidence and possible mathematical equivalence distinct.
+
+End test: known missing/substituted/displaced symbols and wrong table spans are localized on real images, and the tool does not silently equate unequal expressions.
+
+## First instruction to the coordinator
+
+Do PB-001 through PB-003 now. Do not start a PDF recognition implementation. Do not stop at architecture, documentation or stubs. The first useful deliverable is a reproducible synthetic corpus and a scorer that distinguishes a correct reading from deliberately corrupted readings. Then enable contestants to iterate against it. Maintain the board with measured results.
