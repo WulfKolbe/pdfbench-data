@@ -44,6 +44,12 @@ Report text CER/WER with missed text included; math detection F1 and end-to-end 
 
 End test: perfect reference-as-candidate scores correctly; empty candidate fails recall; duplicate predictions lower precision; substituted formula, missing superscript, swapped table cells, lost row span, shuffled reading order, bogus bounding box and omitted page are all detected. Include tests with no math or no tables and document the zero-denominator convention. No model-specific scoring rules.
 
+**Status 2026-12-06: done (scorer 0.1.0).** PB-002 at commit d914b7d.
+- Command: `python3 tools/evaluate.py --manifest corpus/b0/manifest.json --predictions DIR --out score.json --errors errors.jsonl`. Rules, thresholds and the zero-denominator convention: `docs/EVALUATION.md`.
+- End test: `python3 -m unittest tests.test_evaluate`, 24 tests OK. Reference as candidate: F1 1.000 in every class, CER 0, math 14/14 inline and 8/8 display exact, cell structure F1 1.000, no error records. Each corruption moves its own metric: empty (recall 0, CER 1), duplicate (precision < 1), substituted formula and missing superscript (exact −1, `math_mismatch` with token strings), swapped cells (cell text < 1, structure F1 stays 1), lost row span (structure F1 < 1), shuffled order (pair accuracy < 1, CER > 0, detection stays 1), bogus box (FP 1 + FN 1, content still exact), null box (unlocalized, not FP), omitted page (invalid, so scored empty; unvalidated: page_missing), missing caption links, caption typed as text, display typed as inline, lines of a paragraph joined by the split policy. No-math and no-table documents give `null` with an `n/a` note.
+- Canonicalization: 10 equal pairs and 6 distinct pairs tested (e.g. `x_{i}^{2}` ≠ `x_{i^{2}}`, `\sqrt[3]{x}` ≠ `\sqrt{x}`).
+- Not measured in 0.1.0, reported as such: confidence calibration, glyph geometry, expression-tree structure. Coarse candidate blocks are not split (documented). No real reader has been scored yet; that needs PB-004.
+
 ## PB-004 — Common runner and direct recognition (P1)
 
 Build a provider-neutral harness supporting:

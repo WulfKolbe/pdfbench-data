@@ -3,6 +3,7 @@
 | tool | task | what it does |
 |---|---|---|
 | `validate.py` | PB-001 | checks a reading against DRILL-LINES 1.0: JSON Schema plus the checks below |
+| `evaluate.py` | PB-003 | scores readings against references; rules in `docs/EVALUATION.md` |
 | `make_b0.py` | PB-002 | builds the synthetic B0 corpus, its references and manifest, and verifies them (`corpus/README.md`) |
 
 All tests: `python3 -m unittest discover -s tests` (from the repository root, with `requirements.txt` installed).
@@ -55,3 +56,13 @@ Warnings (the file stays valid):
 |---|---|
 | `W_DOLLAR_DELIMITER` | inline math written `$...$`; canonical is `\(...\)` (the evaluator converts it) |
 | `W_ORDER_CHILD` | a child and its parent are both in `reading_order`; the content would be counted twice |
+
+## evaluate.py
+
+```sh
+python3 tools/evaluate.py --manifest corpus/b0/manifest.json --predictions DIR --out score.json --errors errors.jsonl
+python3 tools/evaluate.py --reference corpus/b0/b0-math/b0-math.reference.lines.json --candidate my.lines.json
+```
+
+`DIR` holds one `<document id>.lines.json` per document; a missing file is scored as an empty reading. The
+summary goes to stdout, the full report to `--out`, one error event per line to `--errors`.

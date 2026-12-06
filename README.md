@@ -27,6 +27,16 @@ python3 -m unittest discover -s tests        # all contract tests (PB-001)
 
 Error codes and result classes: `tools/README.md`.
 
+## Score a reader on B0
+
+```sh
+python3 tools/evaluate.py --manifest corpus/b0/manifest.json --predictions MY_OUTPUT_DIR --out score.json --errors errors.jsonl
+```
+
+`MY_OUTPUT_DIR/<id>.lines.json` per document (`b0-text`, `b0-math`, `b0-tables`, `b0-figures`, `b0-transform`);
+the inputs are `corpus/b0/<id>/<id>.pdf` (native) or `<id>.r250.pdf` / `.r300.pdf` / `.r150.pdf` (image-only).
+Scoring rules: `docs/EVALUATION.md`. Corpus: `corpus/README.md`.
+
 A valid file is not necessarily a correct reading. Accuracy must be measured independently against reference objects. The example is illustrative, not a held-out test.
 
 ## Tracks
