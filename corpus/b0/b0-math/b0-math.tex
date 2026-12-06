@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz}
+\pagestyle{empty}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\newwrite\posout
+\immediate\openout\posout=\jobname.pos
+\newsavebox\bobjbox
+% \bobj{id}{material}: typeset the material and record its box at shipout
+\newcommand\bobj[2]{\leavevmode\sbox\bobjbox{#2}%
+  \edef\bobjtmp{\noexpand\write\posout{#1 \number\wd\bobjbox\space\number\ht\bobjbox\space\number\dp\bobjbox
+    \space\noexpand\thepage\space\noexpand\the\noexpand\pdflastxpos\space\noexpand\the\noexpand\pdflastypos}}%
+  \pdfsavepos\bobjtmp\usebox\bobjbox}
+\begin{document}
+
+
+\noindent\bobj{p1.o1}{\large\bfseries 1\quad Inline and Display Formulas}\par\medskip
+\noindent\bobj{p1.o2}{\begin{minipage}[t]{\linewidth}Let \bobj{p1.o3}{$x_{i}$} be a sequence with \bobj{p1.o4}{$x_{i}^{2} \leq 1$} for all \bobj{p1.o5}{$i \in \mathbb{N}$}. The mean of the first \bobj{p1.o6}{$n$} terms is defined by\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p1.o7}{$\displaystyle \bar{x}_{n}=\frac{1}{n}\sum_{i=1}^{n} x_{i}$}\hfil\llap{\bobj{p1.o8}{(1)}}}\par\medskip
+\noindent\bobj{p1.o9}{\begin{minipage}[t]{\linewidth}and the continued fraction below has two levels of nesting, while \bobj{p1.o10}{$\sqrt[3]{a+b}$} is a cube root.\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p1.o11}{$\displaystyle y=\frac{1}{1+\frac{1}{1+\frac{1}{x}}}$}\hfil\llap{\bobj{p1.o12}{(2)}}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p1.o13}{$\displaystyle \int_{0}^{\infty} e^{-t^{2}}\,dt=\frac{\sqrt{\pi}}{2}$}\hfil\llap{\bobj{p1.o14}{(3)}}}\par\medskip
+\noindent\bobj{p1.o15}{\begin{minipage}[t]{\linewidth}A formula without a number follows, with a limit:\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p1.o16}{$\displaystyle \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}=f^{\prime}(x)$}\hfil}\par\medskip
+\newpage
+\global\pdfpageattr{}
+\noindent\bobj{p2.o1}{\large\bfseries 2\quad Matrices, Cases and Alignment}\par\medskip
+\noindent\bobj{p2.o2}{\begin{minipage}[t]{\linewidth}The matrix \bobj{p2.o3}{$A$} and the vector \bobj{p2.o4}{$v$} are\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p2.o5}{$\displaystyle A=\begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}, \quad v=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$}\hfil\llap{\bobj{p2.o6}{(4)}}}\par\medskip
+\noindent\bobj{p2.o7}{\begin{minipage}[t]{\linewidth}The sign function is defined by cases:\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p2.o8}{$\displaystyle \operatorname{sgn}(x)=\begin{cases} 1 & x>0 \\ 0 & x=0 \\ -1 & x<0 \end{cases}$}\hfil\llap{\bobj{p2.o9}{(5)}}}\par\medskip
+\noindent\bobj{p2.o10}{\begin{minipage}[t]{\linewidth}Two aligned lines share one number:\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p2.o11}{$\displaystyle \begin{aligned} (a+b)^{2} &= a^{2}+2ab+b^{2} \\ (a-b)^{2} &= a^{2}-2ab+b^{2} \end{aligned}$}\hfil\llap{\bobj{p2.o12}{(6)}}}\par\medskip
+\noindent\bobj{p2.o13}{\begin{minipage}[t]{\linewidth}Accents and scripts in prose: \bobj{p2.o14}{$\hat{u}$}, \bobj{p2.o15}{$\vec{F}=m\vec{a}$} and \bobj{p2.o16}{$e^{i\pi}+1=0$}.\end{minipage}}\par\medskip
+
+\end{document}

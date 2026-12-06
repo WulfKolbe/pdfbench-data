@@ -1,0 +1,421 @@
+{
+ "schema_version": "1.0",
+ "source": "pdfbench-b0-generator 0.1.0",
+ "document_id": "b0-figures",
+ "pages": [
+  {
+   "page": 1,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p1.o1",
+     "type": "section_header",
+     "text": "1 Figures",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 255.29,
+      "width": 220.47,
+      "height": 36.9
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o2",
+     "type": "plot",
+     "text": "",
+     "region": {
+      "top_left_x": 692.72,
+      "top_left_y": 357.91,
+      "width": 681.49,
+      "height": 524.27
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o3"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o3",
+     "type": "caption",
+     "text": "Figure 1: A quadratic curve on two axes.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 944.43,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o2"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o4",
+     "type": "diagram",
+     "text": "",
+     "region": {
+      "top_left_x": 549.95,
+      "top_left_y": 1033.45,
+      "width": 967.02,
+      "height": 120.56
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o5"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o5",
+     "type": "caption",
+     "text": "Figure 2: A diagram of three boxes joined by arrows.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 1216.27,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o4"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p1.o1",
+    "p1.o2",
+    "p1.o3",
+    "p1.o4",
+    "p1.o5"
+   ]
+  },
+  {
+   "page": 2,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p2.o1",
+     "type": "section_header",
+     "text": "2 A Plot Next to a Table",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 255.29,
+      "width": 545.89,
+      "height": 28.83
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o2",
+     "type": "plot",
+     "text": "",
+     "region": {
+      "top_left_x": 809.8,
+      "top_left_y": 349.84,
+      "width": 447.34,
+      "height": 368.6
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o3"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o3",
+     "type": "caption",
+     "text": "Figure 3: Five points over a grid. The grid is not a table.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 780.69,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o2"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o4",
+     "type": "caption",
+     "text": "Table 3: The same five points as a table.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 838.11,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o5"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o5",
+     "type": "table",
+     "text": "",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 885.62,
+      "width": 373.44,
+      "height": 98.24
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "table": {
+      "nrows": 2,
+      "ncols": 6,
+      "cells": [
+       {
+        "row": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "x",
+        "region": {
+         "top_left_x": 268.2,
+         "top_left_y": 903.63,
+         "width": 19.99,
+         "height": 16.31
+        }
+       },
+       {
+        "row": 0,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "1",
+        "region": {
+         "top_left_x": 331.09,
+         "top_left_y": 895.53,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 0,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "2",
+        "region": {
+         "top_left_x": 392.92,
+         "top_left_y": 895.53,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 0,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "3",
+        "region": {
+         "top_left_x": 454.76,
+         "top_left_y": 895.53,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 0,
+        "col": 4,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "4",
+        "region": {
+         "top_left_x": 516.59,
+         "top_left_y": 895.53,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 0,
+        "col": 5,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "5",
+        "region": {
+         "top_left_x": 578.43,
+         "top_left_y": 895.53,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "y",
+        "region": {
+         "top_left_x": 268.2,
+         "top_left_y": 952.06,
+         "width": 19.99,
+         "height": 23.67
+        }
+       },
+       {
+        "row": 1,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "1",
+        "region": {
+         "top_left_x": 331.09,
+         "top_left_y": 943.95,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 1,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "3",
+        "region": {
+         "top_left_x": 392.92,
+         "top_left_y": 943.95,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 1,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "2",
+        "region": {
+         "top_left_x": 454.76,
+         "top_left_y": 943.95,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 1,
+        "col": 4,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "4",
+        "region": {
+         "top_left_x": 516.59,
+         "top_left_y": 943.95,
+         "width": 18.94,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 1,
+        "col": 5,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "3",
+        "region": {
+         "top_left_x": 578.43,
+         "top_left_y": 943.95,
+         "width": 18.94,
+         "height": 24.41
+        }
+       }
+      ]
+     },
+     "related_ids": [
+      "p2.o4"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p2.o1",
+    "p2.o2",
+    "p2.o3",
+    "p2.o4",
+    "p2.o5"
+   ]
+  },
+  {
+   "page": 3,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [],
+   "reading_order": []
+  }
+ ],
+ "extensions": {
+  "reference": {
+   "method": "instrumented typesetting (pdfTeX \\pdfsavepos at shipout)",
+   "geometry": "TeX metric boxes, not ink boxes",
+   "text": "the strings the page was typeset from"
+  }
+ }
+}

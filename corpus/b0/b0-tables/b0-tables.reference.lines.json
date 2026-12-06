@@ -1,0 +1,716 @@
+{
+ "schema_version": "1.0",
+ "source": "pdfbench-b0-generator 0.1.0",
+ "document_id": "b0-tables",
+ "pages": [
+  {
+   "page": 1,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p1.o1",
+     "type": "section_header",
+     "text": "1 A Ruled Table",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 255.29,
+      "width": 368.96,
+      "height": 28.83
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o2",
+     "type": "text",
+     "text": "The table below has a header row, a cell spanning two columns, an empty cell and formulas in cells.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 325.61,
+      "width": 1574.8,
+      "height": 73.35
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o3",
+     "type": "caption",
+     "text": "Table 1: Errors and running times.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 423.18,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o4"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o4",
+     "type": "table",
+     "text": "",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 470.68,
+      "width": 605.85,
+      "height": 243.53
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "children_ids": [
+      "p1.o5",
+      "p1.o6",
+      "p1.o7",
+      "p1.o8"
+     ],
+     "table": {
+      "nrows": 5,
+      "ncols": 4,
+      "cells": [
+       {
+        "row": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Method",
+        "region": {
+         "top_left_x": 268.2,
+         "top_left_y": 478.7,
+         "width": 128.37,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 0,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 2,
+        "text": "Error",
+        "region": {
+         "top_left_x": 447.57,
+         "top_left_y": 479.12,
+         "width": 89.23,
+         "height": 25.88
+        }
+       },
+       {
+        "row": 0,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Time",
+        "region": {
+         "top_left_x": 680.77,
+         "top_left_y": 479.12,
+         "width": 86.28,
+         "height": 25.88
+        }
+       },
+       {
+        "row": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "",
+        "region": null
+       },
+       {
+        "row": 1,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "train",
+        "region": {
+         "top_left_x": 447.57,
+         "top_left_y": 528.13,
+         "width": 80.07,
+         "height": 25.3
+        }
+       },
+       {
+        "row": 1,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "test",
+        "region": {
+         "top_left_x": 570.53,
+         "top_left_y": 530.13,
+         "width": 61.24,
+         "height": 23.3
+        }
+       },
+       {
+        "row": 1,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "s",
+        "region": {
+         "top_left_x": 680.77,
+         "top_left_y": 537.12,
+         "width": 14.94,
+         "height": 16.31
+        }
+       },
+       {
+        "row": 2,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Baseline",
+        "region": {
+         "top_left_x": 268.2,
+         "top_left_y": 575.55,
+         "width": 136.47,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 2,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "0.31",
+        "region": {
+         "top_left_x": 447.57,
+         "top_left_y": 577.45,
+         "width": 67.34,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 2,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "0.35",
+        "region": {
+         "top_left_x": 570.53,
+         "top_left_y": 577.45,
+         "width": 67.34,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 2,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "\\(1.2\\)",
+        "region": {
+         "top_left_x": 680.77,
+         "top_left_y": 577.45,
+         "width": 48.4,
+         "height": 24.41
+        },
+        "math_ids": [
+         "p1.o5"
+        ]
+       },
+       {
+        "row": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Ours",
+        "region": {
+         "top_left_x": 268.2,
+         "top_left_y": 624.4,
+         "width": 80.28,
+         "height": 25.88
+        }
+       },
+       {
+        "row": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "0.12",
+        "region": {
+         "top_left_x": 447.57,
+         "top_left_y": 625.88,
+         "width": 67.34,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 3,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "0.19",
+        "region": {
+         "top_left_x": 570.53,
+         "top_left_y": 625.88,
+         "width": 67.34,
+         "height": 24.41
+        }
+       },
+       {
+        "row": 3,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "\\(3.4 \\times 10^{2}\\)",
+        "region": {
+         "top_left_x": 680.77,
+         "top_left_y": 618.71,
+         "width": 149.01,
+         "height": 34.74
+        },
+        "math_ids": [
+         "p1.o6"
+        ]
+       },
+       {
+        "row": 4,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Squared",
+        "region": {
+         "top_left_x": 268.2,
+         "top_left_y": 672.41,
+         "width": 133.73,
+         "height": 33.67
+        }
+       },
+       {
+        "row": 4,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "\\(x^{2}\\)",
+        "region": {
+         "top_left_x": 447.57,
+         "top_left_y": 667.14,
+         "width": 38.08,
+         "height": 31.58
+        },
+        "math_ids": [
+         "p1.o7"
+        ]
+       },
+       {
+        "row": 4,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "\\(\\frac{1}{2}\\)",
+        "region": {
+         "top_left_x": 570.53,
+         "top_left_y": 665.97,
+         "width": 23.0,
+         "height": 45.81
+        },
+        "math_ids": [
+         "p1.o8"
+        ]
+       },
+       {
+        "row": 4,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "",
+        "region": null
+       }
+      ]
+     },
+     "related_ids": [
+      "p1.o3"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o5",
+     "type": "math",
+     "text": "1.2",
+     "region": {
+      "top_left_x": 680.77,
+      "top_left_y": 577.45,
+      "width": 48.4,
+      "height": 24.41
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "1.2"
+     },
+     "parent_id": "p1.o4",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o6",
+     "type": "math",
+     "text": "3.4 \\times 10^{2}",
+     "region": {
+      "top_left_x": 680.77,
+      "top_left_y": 618.71,
+      "width": 149.01,
+      "height": 34.74
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "3.4 \\times 10^{2}"
+     },
+     "parent_id": "p1.o4",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o7",
+     "type": "math",
+     "text": "x^{2}",
+     "region": {
+      "top_left_x": 447.57,
+      "top_left_y": 667.14,
+      "width": 38.08,
+      "height": 31.58
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "x^{2}"
+     },
+     "parent_id": "p1.o4",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o8",
+     "type": "math",
+     "text": "\\frac{1}{2}",
+     "region": {
+      "top_left_x": 570.53,
+      "top_left_y": 665.97,
+      "width": 23.0,
+      "height": 45.81
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "\\frac{1}{2}"
+     },
+     "parent_id": "p1.o4",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o9",
+     "type": "text",
+     "text": "A table is scored by its grid: rows, columns, spans and the text of each cell.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 738.43,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p1.o1",
+    "p1.o2",
+    "p1.o3",
+    "p1.o4",
+    "p1.o9"
+   ]
+  },
+  {
+   "page": 2,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p2.o1",
+     "type": "section_header",
+     "text": "2 An Unruled Table",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 255.29,
+      "width": 440.98,
+      "height": 28.83
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o2",
+     "type": "caption",
+     "text": "Table 2: A table without vertical rules and with a row span.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 325.61,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o3"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o3",
+     "type": "table",
+     "text": "",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 373.12,
+      "width": 609.43,
+      "height": 239.38
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "table": {
+      "nrows": 4,
+      "ncols": 3,
+      "cells": [
+       {
+        "row": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Group",
+        "region": {
+         "top_left_x": 266.82,
+         "top_left_y": 381.55,
+         "width": 105.59,
+         "height": 33.25
+        }
+       },
+       {
+        "row": 0,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Item",
+        "region": {
+         "top_left_x": 413.92,
+         "top_left_y": 381.55,
+         "width": 76.81,
+         "height": 25.88
+        }
+       },
+       {
+        "row": 0,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Note",
+        "region": {
+         "top_left_x": 565.07,
+         "top_left_y": 381.55,
+         "width": 78.91,
+         "height": 25.88
+        }
+       },
+       {
+        "row": 1,
+        "col": 0,
+        "rowspan": 2,
+        "colspan": 1,
+        "text": "Alpha",
+        "region": {
+         "top_left_x": 266.82,
+         "top_left_y": 476.67,
+         "width": 99.96,
+         "height": 33.67
+        }
+       },
+       {
+        "row": 1,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "first",
+        "region": {
+         "top_left_x": 413.92,
+         "top_left_y": 453.14,
+         "width": 65.55,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 1,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "a note that runs over two lines",
+        "region": {
+         "top_left_x": 565.07,
+         "top_left_y": 422.93,
+         "width": 269.68,
+         "height": 94.09
+        }
+       },
+       {
+        "row": 2,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "second",
+        "region": {
+         "top_left_x": 413.92,
+         "top_left_y": 523.65,
+         "width": 109.64,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 2,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "short",
+        "region": {
+         "top_left_x": 565.07,
+         "top_left_y": 523.65,
+         "width": 84.49,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "Beta",
+        "region": {
+         "top_left_x": 266.82,
+         "top_left_y": 571.12,
+         "width": 77.34,
+         "height": 25.88
+        }
+       },
+       {
+        "row": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "third",
+        "region": {
+         "top_left_x": 413.92,
+         "top_left_y": 570.7,
+         "width": 82.18,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 3,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "",
+        "region": null
+       }
+      ]
+     },
+     "related_ids": [
+      "p2.o2"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o4",
+     "type": "text",
+     "text": "The first column of the second and third rows is one cell that spans two rows.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 636.71,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p2.o1",
+    "p2.o2",
+    "p2.o3",
+    "p2.o4"
+   ]
+  }
+ ],
+ "extensions": {
+  "reference": {
+   "method": "instrumented typesetting (pdfTeX \\pdfsavepos at shipout)",
+   "geometry": "TeX metric boxes, not ink boxes",
+   "text": "the strings the page was typeset from"
+  }
+ }
+}

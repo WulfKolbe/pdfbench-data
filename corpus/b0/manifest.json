@@ -1,0 +1,594 @@
+{
+ "version": "0.1.0",
+ "benchmark": "B0",
+ "split": "development",
+ "generator": {
+  "file": "tools/make_b0.py",
+  "version": "0.1.0",
+  "sha256": "ce6a4cc188afddc6d65a53d15b3992b0af13205784a20d1c25eebb1f532a2ae1",
+  "pdftex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026 Solus)",
+  "pdftoppm": "pdftoppm version 26.05.0"
+ },
+ "schema": {
+  "version": "1.0",
+  "spec_sha256": "8d6516d950e0bc41611a818628d94d913d26d761dd3662005f3f43b489f4d500",
+  "json_schema_sha256": "ee11056c2bb103c79aa73432d8f73b657586cf5fc98b1a43d8fd9eb9ebd1f23c"
+ },
+ "frame": "px250: 250 dpi, upright crop box, origin top-left, y down",
+ "license": {
+  "content": "CC0-1.0: original text, formulas, tables and drawings written for this benchmark",
+  "fonts": "Computer Modern and AMS fonts (Type 1, SIL Open Font License / Knuth license) as embedded by pdfTeX"
+ },
+ "documents": [
+  {
+   "id": "b0-text",
+   "description": "prose: title, headings, list, footnote, folio; a two-column page",
+   "split": "development",
+   "page_count": 2,
+   "pages": [
+    {
+     "page": 1,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "page": 2,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "source": {
+    "file": "b0-text/b0-text.tex",
+    "sha256": "a070bdf8086c7c3725b0543e9dafbf2bc57bdc51c853d768af262e6fb4ed1a81",
+    "compile": "pdflatex -interaction=nonstopmode -halt-on-error, SOURCE_DATE_EPOCH=1765000000"
+   },
+   "variants": [
+    {
+     "variant": "native",
+     "file": "b0-text/b0-text.pdf",
+     "text_layer": true,
+     "sha256": "2e71f93e12dedea23f47721955249488e8545fc6693fe26396e7785822237087",
+     "pages": 2,
+     "page_size_bp": [
+      595.276,
+      841.89
+     ]
+    },
+    {
+     "variant": "raster250",
+     "file": "b0-text/b0-text.r250.pdf",
+     "text_layer": false,
+     "dpi": 250,
+     "sha256": "9b8f83b85d5ec1d2e822dc1fb3c7675dfd37d45d64751bbe4148e80967eb3bed",
+     "pages": 2,
+     "page_size_bp": [
+      595.296,
+      842.112
+     ]
+    },
+    {
+     "variant": "raster300",
+     "file": "b0-text/b0-text.r300.pdf",
+     "text_layer": false,
+     "dpi": 300,
+     "sha256": "9120bcc8abb2422adb551eef202902f97fa3ba8feae9c6d91c654f21a6c2a731",
+     "pages": 2,
+     "page_size_bp": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "variant": "raster150",
+     "file": "b0-text/b0-text.r150.pdf",
+     "text_layer": false,
+     "dpi": 150,
+     "sha256": "fef2ac2c0aa1cf8e9ec8832724d20a3a36e35da466aa84b2e1cc7c1d44bb15fb",
+     "pages": 2,
+     "page_size_bp": [
+      595.68,
+      841.92
+     ]
+    }
+   ],
+   "reference": {
+    "file": "b0-text/b0-text.reference.lines.json",
+    "sha256": "eacb235b8852507fa0cd0ef6f1b1b173db3f39b01c8e03b9e2c0c6fecaeb8187",
+    "object_counts": {
+     "title": 1,
+     "section_header": 3,
+     "text": 6,
+     "list_item": 3,
+     "footnote": 1,
+     "page_info": 2,
+     "header": 1
+    },
+    "review": "generated; geometry checked against the 250 dpi render (ink inside every region, all ink inside some region)"
+   }
+  },
+  {
+   "id": "b0-math",
+   "description": "inline and display mathematics, numbered equations",
+   "split": "development",
+   "page_count": 2,
+   "pages": [
+    {
+     "page": 1,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "page": 2,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "source": {
+    "file": "b0-math/b0-math.tex",
+    "sha256": "f6addf4524a85283dc5f3aa9b0bf19b8d13e4431f861fb221cbe2376b489691d",
+    "compile": "pdflatex -interaction=nonstopmode -halt-on-error, SOURCE_DATE_EPOCH=1765000000"
+   },
+   "variants": [
+    {
+     "variant": "native",
+     "file": "b0-math/b0-math.pdf",
+     "text_layer": true,
+     "sha256": "e2d3aa326cf52131547f98588a6d620fffc308e05de8160c30a55ffc7c8f1ddb",
+     "pages": 2,
+     "page_size_bp": [
+      595.276,
+      841.89
+     ]
+    },
+    {
+     "variant": "raster250",
+     "file": "b0-math/b0-math.r250.pdf",
+     "text_layer": false,
+     "dpi": 250,
+     "sha256": "f076c16c7002bb5c186a172545899c50c2937a2c93017d84b89a36bee23edbbe",
+     "pages": 2,
+     "page_size_bp": [
+      595.296,
+      842.112
+     ]
+    },
+    {
+     "variant": "raster300",
+     "file": "b0-math/b0-math.r300.pdf",
+     "text_layer": false,
+     "dpi": 300,
+     "sha256": "0011e6b2ea5e133dc3db4a9df860545c44eb222f77d9e42fd4fd10bcceb8159a",
+     "pages": 2,
+     "page_size_bp": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "variant": "raster150",
+     "file": "b0-math/b0-math.r150.pdf",
+     "text_layer": false,
+     "dpi": 150,
+     "sha256": "842fd85c5c491c408af81bf369b007afaca425f323bdb588a5a797269dfca2b0",
+     "pages": 2,
+     "page_size_bp": [
+      595.68,
+      841.92
+     ]
+    }
+   ],
+   "reference": {
+    "file": "b0-math/b0-math.reference.lines.json",
+    "sha256": "46d95f5dc272f5753e25d42a44913a82ab43aae4d921669615be71d9ca202208",
+    "object_counts": {
+     "section_header": 2,
+     "text": 7,
+     "math_inline": 10,
+     "math_display": 7,
+     "equation_number": 6
+    },
+    "review": "generated; geometry checked against the 250 dpi render (ink inside every region, all ink inside some region)"
+   }
+  },
+  {
+   "id": "b0-tables",
+   "description": "ruled and unruled tables, spans, empty and multiline cells, math in cells",
+   "split": "development",
+   "page_count": 2,
+   "pages": [
+    {
+     "page": 1,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "page": 2,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "source": {
+    "file": "b0-tables/b0-tables.tex",
+    "sha256": "8d28729eb6170727badf54dad6677cfffacbb7a0242598a3577f6a548d1dcf04",
+    "compile": "pdflatex -interaction=nonstopmode -halt-on-error, SOURCE_DATE_EPOCH=1765000000"
+   },
+   "variants": [
+    {
+     "variant": "native",
+     "file": "b0-tables/b0-tables.pdf",
+     "text_layer": true,
+     "sha256": "b560473ac39ea5a2711ebf2d32725e7f280b95cc39d43a22abcd5153b8b6879a",
+     "pages": 2,
+     "page_size_bp": [
+      595.276,
+      841.89
+     ]
+    },
+    {
+     "variant": "raster250",
+     "file": "b0-tables/b0-tables.r250.pdf",
+     "text_layer": false,
+     "dpi": 250,
+     "sha256": "3b3c01f8f5443e7e2e3cb98162fea03be02a5c86bfc74dc2d9d0087022858029",
+     "pages": 2,
+     "page_size_bp": [
+      595.296,
+      842.112
+     ]
+    },
+    {
+     "variant": "raster300",
+     "file": "b0-tables/b0-tables.r300.pdf",
+     "text_layer": false,
+     "dpi": 300,
+     "sha256": "b0b84f44514da1cdf8a9a2ffdecb7412a3c692c1bf61df1506b079bea78e8388",
+     "pages": 2,
+     "page_size_bp": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "variant": "raster150",
+     "file": "b0-tables/b0-tables.r150.pdf",
+     "text_layer": false,
+     "dpi": 150,
+     "sha256": "319373a88632518fc4467455f30ee958d06d7305e32ac1a238f0a6b6528bde18",
+     "pages": 2,
+     "page_size_bp": [
+      595.68,
+      841.92
+     ]
+    }
+   ],
+   "reference": {
+    "file": "b0-tables/b0-tables.reference.lines.json",
+    "sha256": "a8dddabc4845dc58e36a6f98cc9c2a1f3bd42d91d3537fa61510f383c6158d43",
+    "object_counts": {
+     "section_header": 2,
+     "text": 3,
+     "caption": 2,
+     "table": 2,
+     "math_inline": 4
+    },
+    "review": "generated; geometry checked against the 250 dpi render (ink inside every region, all ink inside some region)"
+   }
+  },
+  {
+   "id": "b0-figures",
+   "description": "a plot, a diagram, plot versus table, and a blank page",
+   "split": "development",
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "page": 2,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "page": 3,
+     "width_px": 2066.94,
+     "height_px": 2923.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "source": {
+    "file": "b0-figures/b0-figures.tex",
+    "sha256": "2ed490102a8928157a576056a2dd3ae9ab81c37bd5a74d2bd4c452316129194a",
+    "compile": "pdflatex -interaction=nonstopmode -halt-on-error, SOURCE_DATE_EPOCH=1765000000"
+   },
+   "variants": [
+    {
+     "variant": "native",
+     "file": "b0-figures/b0-figures.pdf",
+     "text_layer": true,
+     "sha256": "acc0666a871ce6f643c8421326da85db1df70c882fdd61c123fa6872d533cd57",
+     "pages": 3,
+     "page_size_bp": [
+      595.276,
+      841.89
+     ]
+    },
+    {
+     "variant": "raster250",
+     "file": "b0-figures/b0-figures.r250.pdf",
+     "text_layer": false,
+     "dpi": 250,
+     "sha256": "db73079220f4de2d16cd2f213668f6110dfd0f13f72a4cabbb51fd21b29fa18f",
+     "pages": 3,
+     "page_size_bp": [
+      595.296,
+      842.112
+     ]
+    },
+    {
+     "variant": "raster300",
+     "file": "b0-figures/b0-figures.r300.pdf",
+     "text_layer": false,
+     "dpi": 300,
+     "sha256": "e6ee2e470320ea84b50359315ff36a3f297dee1682d3b94325313838d6f642de",
+     "pages": 3,
+     "page_size_bp": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "variant": "raster150",
+     "file": "b0-figures/b0-figures.r150.pdf",
+     "text_layer": false,
+     "dpi": 150,
+     "sha256": "08d3d77f20a56ceddcc58b82c913e62cde4ddc24a1000ee570c8a6940603b0f3",
+     "pages": 3,
+     "page_size_bp": [
+      595.68,
+      841.92
+     ]
+    }
+   ],
+   "reference": {
+    "file": "b0-figures/b0-figures.reference.lines.json",
+    "sha256": "68254123095c6751e2dca768e904d144d129b3969ffee83141b3e8731e0e4b4f",
+    "object_counts": {
+     "section_header": 2,
+     "plot": 2,
+     "caption": 4,
+     "diagram": 1,
+     "table": 1
+    },
+    "review": "generated; geometry checked against the 250 dpi render (ink inside every region, all ink inside some region)"
+   }
+  },
+  {
+   "id": "b0-transform",
+   "description": "a page with /Rotate 90 and a page with a crop box inside the media box",
+   "split": "development",
+   "page_count": 2,
+   "pages": [
+    {
+     "page": 1,
+     "width_px": 2923.23,
+     "height_px": 2066.94,
+     "rotate": 90,
+     "crop_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "page": 2,
+     "width_px": 1816.94,
+     "height_px": 2673.23,
+     "rotate": 0,
+     "crop_box_bp": [
+      36.0,
+      36.0,
+      559.28,
+      805.89
+     ],
+     "media_box_bp": [
+      0.0,
+      0.0,
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "source": {
+    "file": "b0-transform/b0-transform.tex",
+    "sha256": "89e6f997ac76558f5d7408e7e11348827a87f6cba438000db176aa8ef80fe14e",
+    "compile": "pdflatex -interaction=nonstopmode -halt-on-error, SOURCE_DATE_EPOCH=1765000000"
+   },
+   "variants": [
+    {
+     "variant": "native",
+     "file": "b0-transform/b0-transform.pdf",
+     "text_layer": true,
+     "sha256": "c8f5b125a2be1c819203edacfbddb1a8b119afac4124b8054a7c4c4c07b32de0",
+     "pages": 2,
+     "page_size_bp": [
+      595.276,
+      841.89
+     ]
+    },
+    {
+     "variant": "raster250",
+     "file": "b0-transform/b0-transform.r250.pdf",
+     "text_layer": false,
+     "dpi": 250,
+     "sha256": "167f62432540cfde1becaaddcfdf494f537a61ffe011cb6f9454f48f9243906b",
+     "pages": 2,
+     "page_size_bp": [
+      842.112,
+      595.296
+     ]
+    },
+    {
+     "variant": "raster300",
+     "file": "b0-transform/b0-transform.r300.pdf",
+     "text_layer": false,
+     "dpi": 300,
+     "sha256": "a18a54f9f55054225c839314daf1bcc6a5e3076e259dec45ea86f604a0ec1358",
+     "pages": 2,
+     "page_size_bp": [
+      841.92,
+      595.44
+     ]
+    },
+    {
+     "variant": "raster150",
+     "file": "b0-transform/b0-transform.r150.pdf",
+     "text_layer": false,
+     "dpi": 150,
+     "sha256": "c3ccdd6ab31a6986ee82f3474c945e2fb88d6a45fc4b76a52fd074bbfffd98ce",
+     "pages": 2,
+     "page_size_bp": [
+      841.92,
+      595.68
+     ]
+    }
+   ],
+   "reference": {
+    "file": "b0-transform/b0-transform.reference.lines.json",
+    "sha256": "e45b005ea36bb836da6806df3882abe16c7cef51fb06faeb8e7918717eece862",
+    "object_counts": {
+     "section_header": 2,
+     "text": 2,
+     "math_display": 1,
+     "equation_number": 1,
+     "table": 1
+    },
+    "review": "generated; geometry checked against the 250 dpi render (ink inside every region, all ink inside some region)"
+   }
+  }
+ ]
+}

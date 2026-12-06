@@ -1,0 +1,766 @@
+{
+ "schema_version": "1.0",
+ "source": "pdfbench-b0-generator 0.1.0",
+ "document_id": "b0-math",
+ "pages": [
+  {
+   "page": 1,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p1.o1",
+     "type": "section_header",
+     "text": "1 Inline and Display Formulas",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 255.29,
+      "width": 645.57,
+      "height": 36.9
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o2",
+     "type": "text",
+     "text": "Let \\(x_{i}\\) be a sequence with \\(x_{i}^{2} \\leq 1\\) for all \\(i \\in \\mathbb{N}\\). The mean of the first \\(n\\) terms is defined by",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 320.34,
+      "width": 1574.8,
+      "height": 42.19
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "children_ids": [
+      "p1.o3",
+      "p1.o4",
+      "p1.o5",
+      "p1.o6"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o3",
+     "type": "math",
+     "text": "x_{i}",
+     "region": {
+      "top_left_x": 313.93,
+      "top_left_y": 335.61,
+      "width": 33.39,
+      "height": 21.99
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "x_{i}"
+     },
+     "parent_id": "p1.o2",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o4",
+     "type": "math",
+     "text": "x_{i}^{2} \\leq 1",
+     "region": {
+      "top_left_x": 686.33,
+      "top_left_y": 320.34,
+      "width": 107.52,
+      "height": 42.19
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "x_{i}^{2} \\leq 1"
+     },
+     "parent_id": "p1.o2",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o5",
+     "type": "math",
+     "text": "i \\in \\mathbb{N}",
+     "region": {
+      "top_left_x": 917.07,
+      "top_left_y": 325.82,
+      "width": 86.7,
+      "height": 27.58
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "i \\in \\mathbb{N}"
+     },
+     "parent_id": "p1.o2",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o6",
+     "type": "math",
+     "text": "n",
+     "region": {
+      "top_left_x": 1396.55,
+      "top_left_y": 335.61,
+      "width": 22.74,
+      "height": 16.31
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "n"
+     },
+     "parent_id": "p1.o2",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o7",
+     "type": "math",
+     "text": "\\bar{x}_{n}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}",
+     "region": {
+      "top_left_x": 921.72,
+      "top_left_y": 407.5,
+      "width": 223.49,
+      "height": 112.28
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "\\bar{x}_{n}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}"
+     },
+     "related_ids": [
+      "p1.o8"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o8",
+     "type": "equation_number",
+     "text": "(1)",
+     "region": {
+      "top_left_x": 1772.47,
+      "top_left_y": 442.14,
+      "width": 48.4,
+      "height": 37.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o7"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o9",
+     "type": "text",
+     "text": "and the continued fraction below has two levels of nesting, while \\(\\sqrt[3]{a+b}\\) is a cube root.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 543.99,
+      "width": 1574.8,
+      "height": 41.1
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "children_ids": [
+      "p1.o10"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o10",
+     "type": "math",
+     "text": "\\sqrt[3]{a+b}",
+     "region": {
+      "top_left_x": 1328.45,
+      "top_left_y": 543.99,
+      "width": 116.3,
+      "height": 39.39
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "\\sqrt[3]{a+b}"
+     },
+     "parent_id": "p1.o9",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o11",
+     "type": "math",
+     "text": "y=\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+     "region": {
+      "top_left_x": 927.15,
+      "top_left_y": 630.06,
+      "width": 212.63,
+      "height": 106.96
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "y=\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}"
+     },
+     "related_ids": [
+      "p1.o12"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o12",
+     "type": "equation_number",
+     "text": "(2)",
+     "region": {
+      "top_left_x": 1772.47,
+      "top_left_y": 651.69,
+      "width": 48.4,
+      "height": 37.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o11"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o13",
+     "type": "math",
+     "text": "\\int_{0}^{\\infty} e^{-t^{2}}\\,dt=\\frac{\\sqrt{\\pi}}{2}",
+     "region": {
+      "top_left_x": 885.65,
+      "top_left_y": 781.99,
+      "width": 295.62,
+      "height": 90.29
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "\\int_{0}^{\\infty} e^{-t^{2}}\\,dt=\\frac{\\sqrt{\\pi}}{2}"
+     },
+     "related_ids": [
+      "p1.o14"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o14",
+     "type": "equation_number",
+     "text": "(3)",
+     "region": {
+      "top_left_x": 1772.47,
+      "top_left_y": 809.52,
+      "width": 48.4,
+      "height": 37.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o13"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o15",
+     "type": "text",
+     "text": "A formula without a number follows, with a limit:",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 896.5,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o16",
+     "type": "math",
+     "text": "\\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h}=f^{\\prime}(x)",
+     "region": {
+      "top_left_x": 797.72,
+      "top_left_y": 975.14,
+      "width": 471.49,
+      "height": 83.35
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "\\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h}=f^{\\prime}(x)"
+     },
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p1.o1",
+    "p1.o2",
+    "p1.o7",
+    "p1.o8",
+    "p1.o9",
+    "p1.o11",
+    "p1.o12",
+    "p1.o13",
+    "p1.o14",
+    "p1.o15",
+    "p1.o16"
+   ]
+  },
+  {
+   "page": 2,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p2.o1",
+     "type": "section_header",
+     "text": "2 Matrices, Cases and Alignment",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 255.29,
+      "width": 710.12,
+      "height": 36.9
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o2",
+     "type": "text",
+     "text": "The matrix \\(A\\) and the vector \\(v\\) are",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 325.61,
+      "width": 1574.8,
+      "height": 26.3
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "children_ids": [
+      "p2.o3",
+      "p2.o4"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o3",
+     "type": "math",
+     "text": "A",
+     "region": {
+      "top_left_x": 447.14,
+      "top_left_y": 326.03,
+      "width": 28.41,
+      "height": 25.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "A"
+     },
+     "parent_id": "p2.o2",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o4",
+     "type": "math",
+     "text": "v",
+     "region": {
+      "top_left_x": 740.8,
+      "top_left_y": 335.61,
+      "width": 19.72,
+      "height": 16.31
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "v"
+     },
+     "parent_id": "p2.o2",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o5",
+     "type": "math",
+     "text": "A=\\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}, \\quad v=\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+     "region": {
+      "top_left_x": 794.69,
+      "top_left_y": 396.89,
+      "width": 477.54,
+      "height": 94.09
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "A=\\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}, \\quad v=\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}"
+     },
+     "related_ids": [
+      "p2.o6"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o6",
+     "type": "equation_number",
+     "text": "(4)",
+     "region": {
+      "top_left_x": 1772.47,
+      "top_left_y": 424.99,
+      "width": 48.4,
+      "height": 37.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o5"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o7",
+     "type": "text",
+     "text": "The sign function is defined by cases:",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 515.19,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o8",
+     "type": "math",
+     "text": "\\operatorname{sgn}(x)=\\begin{cases} 1 & x>0 \\\\ 0 & x=0 \\\\ -1 & x<0 \\end{cases}",
+     "region": {
+      "top_left_x": 847.6,
+      "top_left_y": 593.83,
+      "width": 371.73,
+      "height": 169.36
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "\\operatorname{sgn}(x)=\\begin{cases} 1 & x>0 \\\\ 0 & x=0 \\\\ -1 & x<0 \\end{cases}"
+     },
+     "related_ids": [
+      "p2.o9"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o9",
+     "type": "equation_number",
+     "text": "(5)",
+     "region": {
+      "top_left_x": 1772.47,
+      "top_left_y": 659.58,
+      "width": 48.4,
+      "height": 37.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o8"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o10",
+     "type": "text",
+     "text": "Two aligned lines share one number:",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 787.41,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o11",
+     "type": "math",
+     "text": "\\begin{aligned} (a+b)^{2} &= a^{2}+2ab+b^{2} \\\\ (a-b)^{2} &= a^{2}-2ab+b^{2} \\end{aligned}",
+     "region": {
+      "top_left_x": 835.5,
+      "top_left_y": 866.05,
+      "width": 395.92,
+      "height": 109.01
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "\\begin{aligned} (a+b)^{2} &= a^{2}+2ab+b^{2} \\\\ (a-b)^{2} &= a^{2}-2ab+b^{2} \\end{aligned}"
+     },
+     "related_ids": [
+      "p2.o12"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o12",
+     "type": "equation_number",
+     "text": "(6)",
+     "region": {
+      "top_left_x": 1772.47,
+      "top_left_y": 901.62,
+      "width": 48.4,
+      "height": 37.88
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p2.o11"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o13",
+     "type": "text",
+     "text": "Accents and scripts in prose: \\(\\hat{u}\\), \\(\\vec{F}=m\\vec{a}\\) and \\(e^{i\\pi}+1=0\\).",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 999.28,
+      "width": 1574.8,
+      "height": 44.0
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "children_ids": [
+      "p2.o14",
+      "p2.o15",
+      "p2.o16"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o14",
+     "type": "math",
+     "text": "\\hat{u}",
+     "region": {
+      "top_left_x": 739.54,
+      "top_left_y": 1009.61,
+      "width": 21.68,
+      "height": 26.3
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "\\hat{u}"
+     },
+     "parent_id": "p2.o13",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o15",
+     "type": "math",
+     "text": "\\vec{F}=m\\vec{a}",
+     "region": {
+      "top_left_x": 784.37,
+      "top_left_y": 999.28,
+      "width": 133.4,
+      "height": 36.64
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "\\vec{F}=m\\vec{a}"
+     },
+     "parent_id": "p2.o13",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o16",
+     "type": "math",
+     "text": "e^{i\\pi}+1=0",
+     "region": {
+      "top_left_x": 1004.06,
+      "top_left_y": 1003.88,
+      "width": 181.94,
+      "height": 35.2
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "inline",
+      "latex": "e^{i\\pi}+1=0"
+     },
+     "parent_id": "p2.o13",
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p2.o1",
+    "p2.o2",
+    "p2.o5",
+    "p2.o6",
+    "p2.o7",
+    "p2.o8",
+    "p2.o9",
+    "p2.o10",
+    "p2.o11",
+    "p2.o12",
+    "p2.o13"
+   ]
+  }
+ ],
+ "extensions": {
+  "reference": {
+   "method": "instrumented typesetting (pdfTeX \\pdfsavepos at shipout)",
+   "geometry": "TeX metric boxes, not ink boxes",
+   "text": "the strings the page was typeset from"
+  }
+ }
+}

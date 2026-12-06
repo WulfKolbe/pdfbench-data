@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0",
+ "source": "pdfbench-b0-generator 0.1.0",
+ "document_id": "b0-transform",
+ "pages": [
+  {
+   "page": 1,
+   "page_width": 2923.23,
+   "page_height": 2066.94,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p1.o1",
+     "type": "section_header",
+     "text": "1 A Rotated Page",
+     "region": {
+      "top_left_x": 2631.04,
+      "top_left_y": 246.06,
+      "width": 36.9,
+      "height": 398.87
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o2",
+     "type": "text",
+     "text": "This page carries a rotation of ninety degrees in its page dictionary. The reference is given in the upright frame, as a viewer shows the page.",
+     "region": {
+      "top_left_x": 2516.9,
+      "top_left_y": 246.06,
+      "width": 80.72,
+      "height": 1574.8
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o3",
+     "type": "math",
+     "text": "E=mc^{2}",
+     "region": {
+      "top_left_x": 2438.46,
+      "top_left_y": 960.1,
+      "width": 33.47,
+      "height": 146.73
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "math": {
+      "mode": "display",
+      "latex": "E=mc^{2}"
+     },
+     "related_ids": [
+      "p1.o4"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o4",
+     "type": "equation_number",
+     "text": "(1)",
+     "region": {
+      "top_left_x": 2428.99,
+      "top_left_y": 1772.47,
+      "width": 37.88,
+      "height": 48.4
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "related_ids": [
+      "p1.o3"
+     ],
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p1.o1",
+    "p1.o2",
+    "p1.o3",
+    "p1.o4"
+   ]
+  },
+  {
+   "page": 2,
+   "page_width": 1816.94,
+   "page_height": 2673.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p2.o1",
+     "type": "section_header",
+     "text": "2 A Cropped Page",
+     "region": {
+      "top_left_x": 121.06,
+      "top_left_y": 130.29,
+      "width": 411.0,
+      "height": 36.9
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o2",
+     "type": "text",
+     "text": "This page has a crop box half an inch inside its media box on every side. Coordinates are measured from the top left corner of the crop box.",
+     "region": {
+      "top_left_x": 121.06,
+      "top_left_y": 200.61,
+      "width": 1574.8,
+      "height": 80.72
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o3",
+     "type": "table",
+     "text": "",
+     "region": {
+      "top_left_x": 121.06,
+      "top_left_y": 305.54,
+      "width": 127.16,
+      "height": 98.24
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "table": {
+      "nrows": 2,
+      "ncols": 2,
+      "cells": [
+       {
+        "row": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "a",
+        "region": {
+         "top_left_x": 143.2,
+         "top_left_y": 323.55,
+         "width": 18.94,
+         "height": 16.31
+        }
+       },
+       {
+        "row": 0,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "b",
+        "region": {
+         "top_left_x": 205.04,
+         "top_left_y": 313.55,
+         "width": 21.04,
+         "height": 26.3
+        }
+       },
+       {
+        "row": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "c",
+        "region": {
+         "top_left_x": 143.2,
+         "top_left_y": 371.98,
+         "width": 16.84,
+         "height": 16.31
+        }
+       },
+       {
+        "row": 1,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "text": "d",
+        "region": {
+         "top_left_x": 205.04,
+         "top_left_y": 361.98,
+         "width": 21.04,
+         "height": 26.3
+        }
+       }
+      ]
+     },
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p2.o1",
+    "p2.o2",
+    "p2.o3"
+   ]
+  }
+ ],
+ "extensions": {
+  "reference": {
+   "method": "instrumented typesetting (pdfTeX \\pdfsavepos at shipout)",
+   "geometry": "TeX metric boxes, not ink boxes",
+   "text": "the strings the page was typeset from"
+  }
+ }
+}

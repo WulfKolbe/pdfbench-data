@@ -1,1 +1,39 @@
-{"version":"0.1.0","split":"development","documents":[]}
+{
+ "version": "0.1.0",
+ "split": "development",
+ "manifests": [
+  "corpus/b0/manifest.json"
+ ],
+ "documents": [
+  {
+   "id": "b0-text",
+   "benchmark": "B0",
+   "pages": 2,
+   "reference": "corpus/b0/b0-text/b0-text.reference.lines.json"
+  },
+  {
+   "id": "b0-math",
+   "benchmark": "B0",
+   "pages": 2,
+   "reference": "corpus/b0/b0-math/b0-math.reference.lines.json"
+  },
+  {
+   "id": "b0-tables",
+   "benchmark": "B0",
+   "pages": 2,
+   "reference": "corpus/b0/b0-tables/b0-tables.reference.lines.json"
+  },
+  {
+   "id": "b0-figures",
+   "benchmark": "B0",
+   "pages": 3,
+   "reference": "corpus/b0/b0-figures/b0-figures.reference.lines.json"
+  },
+  {
+   "id": "b0-transform",
+   "benchmark": "B0",
+   "pages": 2,
+   "reference": "corpus/b0/b0-transform/b0-transform.reference.lines.json"
+  }
+ ]
+}

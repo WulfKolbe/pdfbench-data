@@ -3,6 +3,7 @@
 | tool | task | what it does |
 |---|---|---|
 | `validate.py` | PB-001 | checks a reading against DRILL-LINES 1.0: JSON Schema plus the checks below |
+| `make_b0.py` | PB-002 | builds the synthetic B0 corpus, its references and manifest, and verifies them (`corpus/README.md`) |
 
 All tests: `python3 -m unittest discover -s tests` (from the repository root, with `requirements.txt` installed).
 

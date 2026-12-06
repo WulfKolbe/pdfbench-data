@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz}
+\pagestyle{empty}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\newwrite\posout
+\immediate\openout\posout=\jobname.pos
+\newsavebox\bobjbox
+% \bobj{id}{material}: typeset the material and record its box at shipout
+\newcommand\bobj[2]{\leavevmode\sbox\bobjbox{#2}%
+  \edef\bobjtmp{\noexpand\write\posout{#1 \number\wd\bobjbox\space\number\ht\bobjbox\space\number\dp\bobjbox
+    \space\noexpand\thepage\space\noexpand\the\noexpand\pdflastxpos\space\noexpand\the\noexpand\pdflastypos}}%
+  \pdfsavepos\bobjtmp\usebox\bobjbox}
+\begin{document}
+
+
+\noindent\bobj{p1.o1}{\large\bfseries 1\quad A Ruled Table}\par\medskip
+\noindent\bobj{p1.o2}{\begin{minipage}[t]{\linewidth}The table below has a header row, a cell spanning two columns, an empty cell and formulas in cells.\end{minipage}}\par\medskip
+\noindent\bobj{p1.o3}{\begin{minipage}[t]{\linewidth}Table 1: Errors and running times.\end{minipage}}\par\smallskip
+\noindent\bobj{p1.o4}{\begin{tabular}{|l|l|l|l|}\hline\bobj{p1.o4.c0.0}{Method} & \multicolumn{2}{l|}{\bobj{p1.o4.c0.1}{Error}} & \bobj{p1.o4.c0.3}{Time} \\\hline
+ & \bobj{p1.o4.c1.1}{train} & \bobj{p1.o4.c1.2}{test} & \bobj{p1.o4.c1.3}{s} \\\hline
+\bobj{p1.o4.c2.0}{Baseline} & \bobj{p1.o4.c2.1}{0.31} & \bobj{p1.o4.c2.2}{0.35} & \bobj{p1.o4.c2.3}{\bobj{p1.o5}{$1.2$}} \\\hline
+\bobj{p1.o4.c3.0}{Ours} & \bobj{p1.o4.c3.1}{0.12} & \bobj{p1.o4.c3.2}{0.19} & \bobj{p1.o4.c3.3}{\bobj{p1.o6}{$3.4 \times 10^{2}$}} \\\hline
+\bobj{p1.o4.c4.0}{Squared} & \bobj{p1.o4.c4.1}{\bobj{p1.o7}{$x^{2}$}} & \bobj{p1.o4.c4.2}{\bobj{p1.o8}{$\frac{1}{2}$}} &  \\\hline\end{tabular}}\par\medskip
+\noindent\bobj{p1.o9}{\begin{minipage}[t]{\linewidth}A table is scored by its grid: rows, columns, spans and the text of each cell.\end{minipage}}\par\medskip
+\newpage
+\global\pdfpageattr{}
+\noindent\bobj{p2.o1}{\large\bfseries 2\quad An Unruled Table}\par\medskip
+\noindent\bobj{p2.o2}{\begin{minipage}[t]{\linewidth}Table 2: A table without vertical rules and with a row span.\end{minipage}}\par\smallskip
+\noindent\bobj{p2.o3}{\begin{tabular}{lll}\hline\bobj{p2.o3.c0.0}{Group} & \bobj{p2.o3.c0.1}{Item} & \bobj{p2.o3.c0.2}{Note} \\\hline
+\multirow{2}{*}{\bobj{p2.o3.c1.0}{Alpha}} & \bobj{p2.o3.c1.1}{first} & \bobj{p2.o3.c1.2}{\makecell[l]{a note that runs\\over two lines}} \\
+ & \bobj{p2.o3.c2.1}{second} & \bobj{p2.o3.c2.2}{short} \\
+\bobj{p2.o3.c3.0}{Beta} & \bobj{p2.o3.c3.1}{third} &  \\\hline\end{tabular}}\par\medskip
+\noindent\bobj{p2.o4}{\begin{minipage}[t]{\linewidth}The first column of the second and third rows is one cell that spans two rows.\end{minipage}}\par\medskip
+
+\end{document}

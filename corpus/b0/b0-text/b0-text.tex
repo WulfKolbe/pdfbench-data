@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz}
+\pagestyle{empty}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\newwrite\posout
+\immediate\openout\posout=\jobname.pos
+\newsavebox\bobjbox
+% \bobj{id}{material}: typeset the material and record its box at shipout
+\newcommand\bobj[2]{\leavevmode\sbox\bobjbox{#2}%
+  \edef\bobjtmp{\noexpand\write\posout{#1 \number\wd\bobjbox\space\number\ht\bobjbox\space\number\dp\bobjbox
+    \space\noexpand\thepage\space\noexpand\the\noexpand\pdflastxpos\space\noexpand\the\noexpand\pdflastypos}}%
+  \pdfsavepos\bobjtmp\usebox\bobjbox}
+\begin{document}
+
+
+\noindent\bobj{p1.o1}{\LARGE\bfseries A Synthetic Page of Prose}\par\medskip
+\noindent\bobj{p1.o2}{\large\bfseries 1\quad Introduction}\par\medskip
+\noindent\bobj{p1.o3}{\begin{minipage}[t]{\linewidth}This page contains only text. It has a title, two section headings, a short list and a note at the bottom of the page (see note 1). Benchmark pages are generated so that every object has a known source and a known place. A reader is scored on what it finds, and every object it misses counts against it.\end{minipage}}\par\medskip
+\noindent\bobj{p1.o4}{\begin{minipage}[t]{\linewidth}The second paragraph continues the argument. Paragraph breaks, line breaks and the order of the objects are part of the reference, so a reader that merges or splits them is measured as such.\end{minipage}}\par\medskip
+\noindent\bobj{p1.o5}{\large\bfseries 2\quad Method}\par\medskip
+\noindent\bobj{p1.o6}{\begin{minipage}[t]{\linewidth}1. Typeset every object inside a recorded box.\end{minipage}}\par\medskip
+\noindent\bobj{p1.o7}{\begin{minipage}[t]{\linewidth}2. Read the boxes back from the finished document.\end{minipage}}\par\medskip
+\noindent\bobj{p1.o8}{\begin{minipage}[t]{\linewidth}3. Compare each candidate object with the reference.\end{minipage}}\par\medskip
+\vfill
+\noindent\bobj{p1.o9}{\begin{minipage}[t]{\linewidth}\footnotesize1 The note is placed by hand at the foot of the page.\end{minipage}}\par\medskip
+\begin{center}
+\noindent\bobj{p1.o10}{\begin{minipage}[t]{1em}1\end{minipage}}\par
+\end{center}
+\newpage
+\global\pdfpageattr{}
+\noindent\bobj{p2.o1}{\small\itshape PDFBENCH B0 development page}\par\medskip
+\noindent\bobj{p2.o2}{\large\bfseries 3\quad Two Columns}\par\medskip
+\noindent\begin{minipage}[t]{0.47\linewidth}
+\noindent\bobj{p2.o3}{\begin{minipage}[t]{\linewidth}The left column is read first. It holds two paragraphs, and the reading order runs down this column before it moves to the right one.\end{minipage}}\par\medskip
+\noindent\bobj{p2.o4}{\begin{minipage}[t]{\linewidth}This is the second paragraph of the left column. Benchmark pages are generated so that every object has a known source and a known place. A reader is scored on what it finds, and every object it misses counts against it.\end{minipage}}\par\medskip
+\end{minipage}\hfill\begin{minipage}[t]{0.47\linewidth}
+\noindent\bobj{p2.o5}{\begin{minipage}[t]{\linewidth}The right column is read second. A reader that interleaves the two columns line by line produces the wrong reading order and a high text error rate.\end{minipage}}\par\medskip
+\noindent\bobj{p2.o6}{\begin{minipage}[t]{\linewidth}The last paragraph of the page closes the right column.\end{minipage}}\par\medskip
+\end{minipage}\vfill\begin{center}
+\noindent\bobj{p2.o7}{\begin{minipage}[t]{1em}2\end{minipage}}\par
+\end{center}
+
+\end{document}

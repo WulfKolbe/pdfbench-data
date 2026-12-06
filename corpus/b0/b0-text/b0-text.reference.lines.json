@@ -1,0 +1,359 @@
+{
+ "schema_version": "1.0",
+ "source": "pdfbench-b0-generator 0.1.0",
+ "document_id": "b0-text",
+ "pages": [
+  {
+   "page": 1,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p1.o1",
+     "type": "title",
+     "text": "A Synthetic Page of Prose",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 246.06,
+      "width": 777.18,
+      "height": 53.13
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o2",
+     "type": "section_header",
+     "text": "1 Introduction",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 326.55,
+      "width": 327.04,
+      "height": 28.83
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o3",
+     "type": "text",
+     "text": "This page contains only text. It has a title, two section headings, a short list and a note at the bottom of the page (see note 1). Benchmark pages are generated so that every object has a known source and a known place. A reader is scored on what it finds, and every object it misses counts against it.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 396.87,
+      "width": 1574.8,
+      "height": 174.81
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o4",
+     "type": "text",
+     "text": "The second paragraph continues the argument. Paragraph breaks, line breaks and the order of the objects are part of the reference, so a reader that merges or splits them is measured as such.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 595.89,
+      "width": 1574.8,
+      "height": 80.72
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o5",
+     "type": "section_header",
+     "text": "2 Method",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 700.83,
+      "width": 230.35,
+      "height": 28.83
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o6",
+     "type": "list_item",
+     "text": "1. Typeset every object inside a recorded box.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 771.15,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o7",
+     "type": "list_item",
+     "text": "2. Read the boxes back from the finished document.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 838.95,
+      "width": 1574.8,
+      "height": 26.3
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o8",
+     "type": "list_item",
+     "text": "3. Compare each candidate object with the reference.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 906.75,
+      "width": 1574.8,
+      "height": 33.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o9",
+     "type": "footnote",
+     "text": "1 The note is placed by hand at the foot of the page.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 2504.72,
+      "width": 1574.8,
+      "height": 27.67
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p1.o10",
+     "type": "page_info",
+     "text": "1",
+     "region": {
+      "top_left_x": 1014.53,
+      "top_left_y": 2611.24,
+      "width": 37.88,
+      "height": 24.41
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p1.o1",
+    "p1.o2",
+    "p1.o3",
+    "p1.o4",
+    "p1.o5",
+    "p1.o6",
+    "p1.o7",
+    "p1.o8",
+    "p1.o9",
+    "p1.o10"
+   ]
+  },
+  {
+   "page": 2,
+   "page_width": 2066.94,
+   "page_height": 2923.23,
+   "frame": "px250",
+   "status": "recognized",
+   "lines": [
+    {
+     "id": "p2.o1",
+     "type": "header",
+     "text": "PDFBENCH B0 development page",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 260.09,
+      "width": 525.49,
+      "height": 30.75
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o2",
+     "type": "section_header",
+     "text": "3 Two Columns",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 323.09,
+      "width": 353.15,
+      "height": 28.83
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o3",
+     "type": "text",
+     "text": "The left column is read first. It holds two paragraphs, and the reading order runs down this column before it moves to the right one.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 393.41,
+      "width": 740.16,
+      "height": 127.76
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o4",
+     "type": "text",
+     "text": "This is the second paragraph of the left column. Benchmark pages are generated so that every object has a known source and a known place. A reader is scored on what it finds, and every object it misses counts against it.",
+     "region": {
+      "top_left_x": 246.06,
+      "top_left_y": 545.39,
+      "width": 740.16,
+      "height": 268.9
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o5",
+     "type": "text",
+     "text": "The right column is read second. A reader that interleaves the two columns line by line produces the wrong reading order and a high text error rate.",
+     "region": {
+      "top_left_x": 1080.71,
+      "top_left_y": 393.41,
+      "width": 740.16,
+      "height": 167.44
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o6",
+     "type": "text",
+     "text": "The last paragraph of the page closes the right column.",
+     "region": {
+      "top_left_x": 1080.71,
+      "top_left_y": 585.07,
+      "width": 740.16,
+      "height": 80.72
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    },
+    {
+     "id": "p2.o7",
+     "type": "page_info",
+     "text": "2",
+     "region": {
+      "top_left_x": 1014.53,
+      "top_left_y": 2611.24,
+      "width": 37.88,
+      "height": 24.41
+     },
+     "geometry_status": "observed",
+     "status": "recognized",
+     "confidence": null,
+     "provenance": {
+      "method": "tex_savepos",
+      "box": "tex_metric"
+     }
+    }
+   ],
+   "reading_order": [
+    "p2.o1",
+    "p2.o2",
+    "p2.o3",
+    "p2.o4",
+    "p2.o5",
+    "p2.o6",
+    "p2.o7"
+   ]
+  }
+ ],
+ "extensions": {
+  "reference": {
+   "method": "instrumented typesetting (pdfTeX \\pdfsavepos at shipout)",
+   "geometry": "TeX metric boxes, not ink boxes",
+   "text": "the strings the page was typeset from"
+  }
+ }
+}

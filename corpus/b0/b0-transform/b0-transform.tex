@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz}
+\pagestyle{empty}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\newwrite\posout
+\immediate\openout\posout=\jobname.pos
+\newsavebox\bobjbox
+% \bobj{id}{material}: typeset the material and record its box at shipout
+\newcommand\bobj[2]{\leavevmode\sbox\bobjbox{#2}%
+  \edef\bobjtmp{\noexpand\write\posout{#1 \number\wd\bobjbox\space\number\ht\bobjbox\space\number\dp\bobjbox
+    \space\noexpand\thepage\space\noexpand\the\noexpand\pdflastxpos\space\noexpand\the\noexpand\pdflastypos}}%
+  \pdfsavepos\bobjtmp\usebox\bobjbox}
+\begin{document}
+
+\global\pdfpageattr{/Rotate 90}
+\noindent\bobj{p1.o1}{\large\bfseries 1\quad A Rotated Page}\par\medskip
+\noindent\bobj{p1.o2}{\begin{minipage}[t]{\linewidth}This page carries a rotation of ninety degrees in its page dictionary. The reference is given in the upright frame, as a viewer shows the page.\end{minipage}}\par\medskip
+\medskip\noindent\hbox to \linewidth{\hfil\bobj{p1.o3}{$\displaystyle E=mc^{2}$}\hfil\llap{\bobj{p1.o4}{(1)}}}\par\medskip
+\newpage
+\global\pdfpageattr{/CropBox [36 36 559.2756 805.8898]}
+\noindent\bobj{p2.o1}{\large\bfseries 2\quad A Cropped Page}\par\medskip
+\noindent\bobj{p2.o2}{\begin{minipage}[t]{\linewidth}This page has a crop box half an inch inside its media box on every side. Coordinates are measured from the top left corner of the crop box.\end{minipage}}\par\medskip
+\noindent\bobj{p2.o3}{\begin{tabular}{|l|l|}\hline\bobj{p2.o3.c0.0}{a} & \bobj{p2.o3.c0.1}{b} \\\hline
+\bobj{p2.o3.c1.0}{c} & \bobj{p2.o3.c1.1}{d} \\\hline\end{tabular}}\par\medskip
+
+\end{document}

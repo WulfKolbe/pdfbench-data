@@ -28,6 +28,14 @@ Create paired native and image-only PDFs at 250/300 and 150 DPI, with matching s
 
 End test: one reproducible generator command builds the corpus and references; validator passes every reference, visual checks confirm positions, and input manifests include hashes, licenses and page counts. Publish a development manifest, not hidden truth.
 
+**Status 2026-12-06: done for the public development set (B0).** PB-001 at commit 1e2ceb5.
+- Command: `python3 tools/make_b0.py` (prints `B0: 5 documents, 11 pages, 79 reference objects, 20 PDF variants` and the verification line). Details: `corpus/README.md`.
+- Truth: object boxes recorded by pdfTeX `\pdfsavepos` at shipout, transformed with the page boxes pdfinfo reads; text/LaTeX are the typesetting strings. No recognition output used.
+- Verification on every build: ink inside every region, all ink inside some top-level region (4 px), raster variants without text layer, references `valid-complete` against the manifest's page count and size. It found one real defect while being built: TikZ arrow tips 5 px outside TikZ's own bounding box; pictures are now padded by 3 pt. Overlays were inspected by eye for the rotated page, the cropped page, the ruled table and the matrix page.
+- Reproducible: a second build into another folder gives identical bytes for all 26 files (`PDFBENCH_SLOW=1 python3 -m unittest tests.test_b0`). img2pdf needed `--engine internal`, its default engine writes a random `/ID`.
+- Variants: native, 250, 300 and 150 dpi grey image-only. Raster page sizes differ from the native page by pixel rounding (e.g. 595.68 vs 595.28 pt at 150 dpi); recorded per variant as `page_size_bp`, the reference frame stays the manifest's.
+- Not done: no hidden split or hidden variants (B0 is public); no deskew fixture (rotation only, `/Rotate 90`); regions are TeX metric boxes, not ink boxes; no glyph-level truth; no footnote produced by LaTeX's own `\footnote` (placed by hand).
+
 ## PB-003 — Independent accuracy evaluator (P0)
 
 Implement an evaluator that reads reference and candidate DRILL-LINES JSON, matches objects one-to-one on the same page and compatible type, and accounts for split/merged text through a documented reading-order policy. Start with maximum-weight bipartite IoU matching (initial threshold 0.5); never match the same object twice. Keep per-class TP/FP/FN and localization errors. Missing pages or timeouts count as missing content, not excluded cases. Check schema first.
