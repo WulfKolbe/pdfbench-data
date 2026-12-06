@@ -1,0 +1,55 @@
+# DRILL-LINES 1.0 — proposed normative contract
+
+## Scope
+
+A JSON interchange for scientific document readings, not a requirement for an internal implementation. It represents geometry, physical observations, logical objects and recognition evidence. A native stream reader, OCR engine, direct multimodal LLM or hybrid reader may emit it. Mathpix is neither a dependency nor the definition of correctness. Existing PDFDRILL readers can be converted by adapters; legacy formats are not silently assumed compatible.
+
+Normative terms MUST, SHOULD and MAY have their usual meanings. JSON is UTF-8. No NaN or Infinity. Version is `1.0`. Standard fields keep their meanings; custom information belongs in `extensions` (or an external, versioned sidecar). A producer MUST not invent missing information to satisfy a field.
+
+## Document
+
+Required root fields: `schema_version`, `source` (reader/model identifier and ideally version), `document_id` (assigned by benchmark manifest), `pages` (array). Optional `input_sha256` (hash of the exact input PDF, supplied by host if available), `extensions`.
+
+The manifest specifies document identity, input hash, page count, permitted input variant and page dimensions. Include every requested page, even if recognition fails; do not silently drop empty or failed pages. For a full-document run page numbers MUST be consecutive starting at 1. A page-range run keeps original absolute page numbers; never renumber. Page array MUST be sorted, unique.
+
+## Coordinate frame (critical)
+
+Canonical output coordinates are **continuous pixel-edge coordinates at 250 DPI** in the upright effective PDF crop box (crop clipped to media; media if absent), origin top-left, x right, y down. Effective rotation is applied once. `page_width`, `page_height` are canonical dimensions; use a fixed host manifest for every comparison. Floats are allowed. The benchmark host provides page metadata to all readers and direct models. This is not a requirement to rasterize at 250 DPI: a native reader may compute the transform directly. `/UserUnit` must be accounted for. The host may use raster dimensions rounded to nearest integer; its declared frame controls the mapping (scale by declared width/height if necessary). Do not mix frames.
+
+`region`: `{ "top_left_x": 12.5, "top_left_y": 30, "width": 100, "height": 20 }` with positive width/height, in page bounds. `cnt`: optional list of at least three [x,y] pairs in the same frame, bounding `region` encloses contour; do not duplicate closing vertex unless desired. Use `region: null` when location cannot be inferred. A null region cannot match geometry-based detection and receives no localization credit. Never manufacture a default rectangle. Estimated locations are allowed when based on visible content: `geometry_status: "estimated"`; use `"observed"` only for actually measured locations, `"unavailable"` for null. A model's confidence in text is distinct from geometry. A host may convert normalized coordinates (0..1000) or raw PDF point coordinates to the canonical frame with a documented transform **before** validation and scoring; never submit those other units directly.
+
+`frame` is `"px250"`. `px_per_pt` is optional legacy convenience; if provided it is 250/72 nominal (PDF physical points), not necessarily the exact per-axis scale after integer rounding. `page_width` and `page_height` are supplied for failed pages too. Optional `image_id` is an identifier, not a file path.
+
+## Page
+
+Required `page`, `page_width`, `page_height`, `frame`, `status`, `lines`, `reading_order`. Page status: `recognized` (reader completed, not a guarantee of accuracy), `partial` or `unresolved`. `reading_order` is an array of IDs of primary objects in logical sequence. If uncertain, emit the best supported ordering and set page status partial; omit uncertain IDs rather than claim certainty. A genuinely blank page has empty arrays and status recognized. `glyphs`, `blobs`, `paths` etc. are optional observations; in v1 `glyphs` is explicitly defined, other observations go in `extensions`. IDs are document-wide unique and stable across identical deterministic readings; no random UUIDs required. Suggested syntax `p0001.o0001`, `p0001.g0001`. IDs are local to a reading and not matching keys between readers.
+
+## Lines / logical objects
+
+`lines` holds physical lines AND logical objects (historical name). Each object has required `id`, `type`, `text`, `region`, `geometry_status`, `status`, `confidence`. `status`: recognized / partial / unresolved. `confidence`: probability in [0,1] or null if uncalibrated/unavailable; do not substitute a fixed arbitrary value. `text`: Unicode transcription or null if unavailable; containers may have empty string. Preserve mathematical delimiters as described below, line breaks where meaningful, and use NFC Unicode. Unresolved regions retain geometry and optional partial text, not invented content.
+
+`type` vocabulary:
+- `title`, `section_header`, `text`, `paragraph`, `word`, `column`, `list`, `list_item`, `footnote`, `marginal_note`, `header`, `footer`, `page_info`, `citation`, `reference`, `code`, `caption`.
+- `math`, `equation_number`, `table`, `table_cell`, `figure`, `diagram`, `image`, `figure_label`, `plot`, `unknown`.
+
+`subtype` optionally narrows type. `line` (1-based physical line index) and `column` (0-based index) retain legacy conventions; never assign fictitious values. `text_display` optional Markdown/LaTeX projection; `conversion_output` optional flag indicating whether to emit in a rendered linear projection, not a recognition quality score. `is_printed`, `is_handwritten` optional. `parent_id` and `children_ids` MUST be reciprocal when used, refer to same-page objects, contain no cycles, and not duplicate IDs. Cross-page relations can use extensions. `glyph_ids` may reference observed page glyphs. `related_ids` may link captions, equation numbers, continuation objects (same page). `provenance` may record `method`, source observation IDs, model and details. `hypotheses` optional list of alternative text or LaTeX with optional calibrated confidence; never output competing hypotheses as duplicate primary objects.
+
+A primary object participates in `reading_order`. Auxiliary observations and child objects are not separately emitted in the linear reading when their content is already represented by a primary object (inline math, table cells, paragraph children). Use `reading_order` to prevent double scoring. For the detection benchmark, math and table child objects are explicitly selected by type independently of reading order. Paragraph/line granularity can vary; use separate layout and content evaluation (see BENCHMARK.md). Do not repeat a formula as both independent math and a second identical primary text line.
+
+## Math (mandatory for math objects)
+
+`math`: `{ "mode": "inline"|"display", "latex": "..."|null }`. LaTeX is the formula body without surrounding `$`, `$$`, `\\(`, `\\[`, `equation` environment or equation-number decoration; internal `aligned`, `matrix`, `cases` etc. are permitted. JSON escapes backslashes. Do not solve, simplify, expand or reinterpret the expression. Preserve typography that carries semantic distinctions. `text` SHOULD be the same LaTeX body (or null); `text_display` MAY wrap it for rendering. `math.ast` optional, implementation-specific structured expression tree (no evaluation credit until an AST interchange is standardized). For inline math, create an independent `math` child of the host line if known. The host line's text includes `$...$` in-place; the child is not a separate primary reading-order entry. Multiple inline expressions each have their own object. Display math is a primary object or the child of a larger math group; preserve line structure and labels via related `equation_number` objects. Unknown latex remains null; partial latex is permitted only with partial status. Delimiters in source can differ; canonicalization is performed by evaluator, not by guessing.
+
+## Tables (mandatory for table objects)
+
+`table` contains `nrows`, `ncols`, and `cells`. Row/column indices start at 0. Every logical cell has `{ "row": 0, "col": 0, "rowspan": 1, "colspan": 1, "text": "..."|null, "region": {...}|null }`. Optional `id` refers to a same-page `table_cell` child; `is_header`, `math_ids` (references to math objects within the table/cell). `text` may contain inline LaTeX. Empty observed cells use `""`; unread cells use null. Span coverage MUST be non-overlapping, within grid, and complete for a `recognized` table; partial tables may leave unknown slots unclaimed. If grid dimensions are unavailable, `nrows` and `ncols` may be null together, with empty cells and non-recognized status. A table's own `text` may be empty; its structured grid is authoritative, Markdown/HTML projection is optional. Do not confuse a line of prose with a cell. A cell region is measured/estimated if available; null is permissible. Nested tables may be represented as child table objects. Continuations across pages use relations in extensions and remain separately localized.
+
+## Glyph observations (optional high-resolution layer)
+
+`pages[].glyphs[]`: `id`, `text` (Unicode string, possibly ligature/multiple codepoints, or null), `region` (canonical rectangle or null), `geometry_status`, `source` (`pdf_stream`, `image`, `ocr_layer`, `model`, `other`); optional `font_id`, `font_name`, `font_size` in canonical px, `baseline` `[x0,y0,x1,y1]` canonical frame, `advance` px, `seq` original draw order, `code` original char code/CID if available, `visible`, `confidence`, `hypotheses`, `extensions`. A glyph is an observation, not necessarily a Unicode character. For exact PDF glyph boxes, distinguish ink vs metric box via extensions; don't label a font metric box as measured ink. A reader MAY omit glyphs entirely. No generated glyph locations from evenly spaced text. OCR blob IDs, path observations and native font tables may reside in `extensions` or separate sidecars referenced by IDs. Glyph-level benchmark is separate and optional for direct reader track; missing glyphs are not counted as primary object failures.
+
+## Compatibility and failure behavior
+
+Existing per-document layout: `<name>/<name>.pdf`, `<name>/<name>.lines.json`, optional `<name>/<name>.lines/` per-page files. The benchmark supplies the output path. A single JSON file per document is the contract; per-page files are optional and cannot disagree with it. Existing PDFDRILL type aliases and custom fields can be mapped explicitly; unsupported semantics are preserved in extensions. `region` with `x/y` is not canonical. Legacy coordinates must be transformed using known source frame. Adapters are versioned and tested separately.
+
+Use nonzero error status for process failure; return explicit unsupported/partial results when possible. A syntactically valid but incomplete document gets no credit for missing required detections. No fabricated confidence, geometry, formula, or measurement. A reader's self-assessment is never the independent benchmark score.

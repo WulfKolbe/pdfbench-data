@@ -1,0 +1,564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:drill-lines:1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "type": "string"
+    },
+    "document_id": {
+      "type": "string"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "document_id",
+    "pages"
+  ],
+  "$defs": {
+    "region": {
+      "type": "object",
+      "properties": {
+        "top_left_x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "top_left_y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "top_left_x",
+        "top_left_y",
+        "width",
+        "height"
+      ]
+    },
+    "math": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "inline",
+            "display"
+          ]
+        },
+        "latex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ast": {}
+      },
+      "required": [
+        "mode",
+        "latex"
+      ]
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rowspan": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "colspan": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/region"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_header": {
+          "type": "boolean"
+        },
+        "math_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "row",
+        "col",
+        "rowspan",
+        "colspan",
+        "text",
+        "region"
+      ]
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "nrows": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ncols": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          }
+        }
+      },
+      "required": [
+        "nrows",
+        "ncols",
+        "cells"
+      ]
+    },
+    "glyph": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/region"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometry_status": {
+          "enum": [
+            "observed",
+            "estimated",
+            "unavailable"
+          ]
+        },
+        "source": {
+          "enum": [
+            "pdf_stream",
+            "image",
+            "ocr_layer",
+            "model",
+            "other"
+          ]
+        },
+        "font_id": {
+          "type": "string"
+        },
+        "font_name": {
+          "type": "string"
+        },
+        "font_size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "baseline": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "advance": {
+          "type": "number"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "code": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "region",
+        "geometry_status",
+        "source"
+      ]
+    },
+    "line": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "title",
+            "section_header",
+            "text",
+            "paragraph",
+            "word",
+            "column",
+            "list",
+            "list_item",
+            "footnote",
+            "marginal_note",
+            "header",
+            "footer",
+            "page_info",
+            "citation",
+            "reference",
+            "code",
+            "caption",
+            "math",
+            "equation_number",
+            "table",
+            "table_cell",
+            "figure",
+            "diagram",
+            "image",
+            "figure_label",
+            "plot",
+            "unknown"
+          ]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/region"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometry_status": {
+          "enum": [
+            "observed",
+            "estimated",
+            "unavailable"
+          ]
+        },
+        "status": {
+          "enum": [
+            "recognized",
+            "partial",
+            "unresolved"
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "cnt": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text_display": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conversion_output": {
+          "type": "boolean"
+        },
+        "is_printed": {
+          "type": "boolean"
+        },
+        "is_handwritten": {
+          "type": "boolean"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "children_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "glyph_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "math": {
+          "$ref": "#/$defs/math"
+        },
+        "table": {
+          "$ref": "#/$defs/table"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text",
+        "region",
+        "geometry_status",
+        "status",
+        "confidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "math"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "math"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table"
+            ]
+          }
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "page_height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frame": {
+          "const": "px250"
+        },
+        "status": {
+          "enum": [
+            "recognized",
+            "partial",
+            "unresolved"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "reading_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "glyphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/glyph"
+          }
+        },
+        "image_id": {
+          "type": "string"
+        },
+        "px_per_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "page",
+        "page_width",
+        "page_height",
+        "frame",
+        "status",
+        "lines",
+        "reading_order"
+      ]
+    }
+  }
+}

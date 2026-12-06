@@ -1,0 +1,3 @@
+# Continue an existing submission
+
+Migrate output to DRILL-LINES 1.0. Run the independent development benchmark before adding features. Fix invalid page counts, geometry, reading order and fake results before optimization. No hardcoded example result, invented confidence or placeholder metric may be reported as recognition. Unsupported functionality must explicitly fail or return unresolved. Prioritize the largest measured end-to-end errors, especially math and tables. Compare each change against a working baseline. Do not modify the evaluator, hidden reference or scoring rules. Deliver tested code and reproducible measured results within the execution budget.

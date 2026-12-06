@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "source": "hand-authored-example",
+  "document_id": "contract-example",
+  "pages": [
+    {
+      "page": 1,
+      "page_width": 1000,
+      "page_height": 1400,
+      "frame": "px250",
+      "status": "partial",
+      "lines": [
+        {
+          "id": "p1.o1",
+          "type": "text",
+          "text": "Let $x_i$ be a variable.",
+          "region": {
+            "top_left_x": 40,
+            "top_left_y": 40,
+            "width": 500,
+            "height": 40
+          },
+          "geometry_status": "observed",
+          "status": "recognized",
+          "confidence": null,
+          "children_ids": [
+            "p1.o2"
+          ],
+          "glyph_ids": [
+            "p1.g1"
+          ]
+        },
+        {
+          "id": "p1.o2",
+          "type": "math",
+          "text": "x_i",
+          "region": {
+            "top_left_x": 125,
+            "top_left_y": 40,
+            "width": 40,
+            "height": 40
+          },
+          "geometry_status": "observed",
+          "status": "recognized",
+          "confidence": null,
+          "parent_id": "p1.o1",
+          "math": {
+            "mode": "inline",
+            "latex": "x_i"
+          }
+        },
+        {
+          "id": "p1.o3",
+          "type": "math",
+          "text": "\\frac{a}{b}",
+          "region": {
+            "top_left_x": 250,
+            "top_left_y": 110,
+            "width": 80,
+            "height": 120
+          },
+          "geometry_status": "observed",
+          "status": "recognized",
+          "confidence": null,
+          "math": {
+            "mode": "display",
+            "latex": "\\frac{a}{b}"
+          }
+        },
+        {
+          "id": "p1.o4",
+          "type": "table",
+          "text": "",
+          "region": {
+            "top_left_x": 40,
+            "top_left_y": 270,
+            "width": 280,
+            "height": 120
+          },
+          "geometry_status": "observed",
+          "status": "recognized",
+          "confidence": null,
+          "table": {
+            "nrows": 2,
+            "ncols": 2,
+            "cells": [
+              {
+                "row": 0,
+                "col": 0,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "Name",
+                "region": {
+                  "top_left_x": 40,
+                  "top_left_y": 270,
+                  "width": 140,
+                  "height": 60
+                }
+              },
+              {
+                "row": 0,
+                "col": 1,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "Value",
+                "region": {
+                  "top_left_x": 180,
+                  "top_left_y": 270,
+                  "width": 140,
+                  "height": 60
+                }
+              },
+              {
+                "row": 1,
+                "col": 0,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "A",
+                "region": {
+                  "top_left_x": 40,
+                  "top_left_y": 330,
+                  "width": 140,
+                  "height": 60
+                }
+              },
+              {
+                "row": 1,
+                "col": 1,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "2",
+                "region": {
+                  "top_left_x": 180,
+                  "top_left_y": 330,
+                  "width": 140,
+                  "height": 60
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1.o5",
+          "type": "unknown",
+          "text": null,
+          "region": {
+            "top_left_x": 40,
+            "top_left_y": 420,
+            "width": 150,
+            "height": 100
+          },
+          "geometry_status": "observed",
+          "status": "unresolved",
+          "confidence": null
+        }
+      ],
+      "reading_order": [
+        "p1.o1",
+        "p1.o3",
+        "p1.o4",
+        "p1.o5"
+      ],
+      "glyphs": [
+        {
+          "id": "p1.g1",
+          "text": "L",
+          "region": {
+            "top_left_x": 40,
+            "top_left_y": 40,
+            "width": 20,
+            "height": 40
+          },
+          "geometry_status": "observed",
+          "source": "other"
+        }
+      ]
+    }
+  ]
+}
